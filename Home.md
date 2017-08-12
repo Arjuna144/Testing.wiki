@@ -11,18 +11,18 @@ The type of AST nodes for Lux syntax.
 ##### AST'
 ```
 (type: (AST' w)
-  (#BoolS Bool)
-  (#NatS Nat)
-  (#IntS Int)
-  (#FracS Frac)
-  (#RealS Real)
-  (#CharS Char)
-  (#TextS Text)
-  (#SymbolS Ident)
-  (#TagS Ident)
-  (#FormS (List (w (AST' w))))
-  (#TupleS (List (w (AST' w))))
-  (#RecordS (List [(w (AST' w)) (w (AST' w))])))
+  (# BoolS Bool)
+  (# NatS Nat)
+  (# IntS Int)
+  (# FracS Frac)
+  (# RealS Real)
+  (# CharS Char)
+  (# TextS Text)
+  (# SymbolS Ident)
+  (# TagS Ident)
+  (# FormS (List (w (AST' w))))
+  (# TupleS (List (w (AST' w))))
+  (# RecordS (List [(w (AST' w)) (w (AST' w))])))
 ```
 
 ##### Analysis
@@ -35,16 +35,16 @@ The type of AST nodes for Lux syntax.
 The value of an individual annotation.
 ```
 (type: #rec Ann-Value
-  (#BoolM Bool)
-  (#NatM Nat)
-  (#IntM Int)
-  (#FracM Frac)
-  (#RealM Real)
-  (#CharM Char)
-  (#TextM Text)
-  (#IdentM Ident)
-  (#ListM (List Ann-Value))
-  (#DictM (List [Text Ann-Value])))
+  (# BoolM Bool)
+  (# NatM Nat)
+  (# IntM Int)
+  (# FracM Frac)
+  (# RealM Real)
+  (# CharM Char)
+  (# TextM Text)
+  (# IdentM Ident)
+  (# ListM (List Ann-Value))
+  (# DictM (List [Text Ann-Value])))
 ```
 
 ##### Anns
@@ -57,8 +57,8 @@ A set of annotations associated with a definition.
 ##### Bindings
 ```
 (type: (Bindings k v)
-  {#counter Nat
-   #mappings (List [k v])})
+  {# counter Nat
+   # mappings (List [k v])})
 ```
 
 ##### Bool
@@ -92,44 +92,44 @@ It is provided to macros during their invocation, so they can access compiler da
 Caveat emptor: Avoid fiddling with it, unless you know what you're doing.
 ```
 (type: Compiler
-  {#info Compiler-Info
-   #source Source
-   #cursor Cursor
-   #modules (List [Text Module])
-   #scopes (List Scope)
-   #type-vars (Bindings Nat (Maybe Type))
-   #expected (Maybe Type)
-   #seed Nat
-   #scope-type-vars (List Nat)
-   #host Void})
+  {# info Compiler-Info
+   # source Source
+   # cursor Cursor
+   # modules (List [Text Module])
+   # scopes (List Scope)
+   # type-vars (Bindings Nat (Maybe Type))
+   # expected (Maybe Type)
+   # seed Nat
+   # scope-type-vars (List Nat)
+   # host Void})
 ```
 
 ##### Compiler-Info
 Information about the current version and type of compiler that is running.
 ```
 (type: Compiler-Info
-  {#compiler-name Text
-   #compiler-version Text
-   #compiler-mode Compiler-Mode})
+  {# compiler-name Text
+   # compiler-version Text
+   # compiler-mode Compiler-Mode})
 ```
 
 ##### Compiler-Mode
 A sign that shows the conditions under which the compiler is running.
 ```
 (type: Compiler-Mode
-  #Release
-  #Debug
-  #Eval
-  #REPL)
+  # Release
+  # Debug
+  # Eval
+  # REPL)
 ```
 
 ##### Cursor
 Cursors are for specifying the location of AST nodes in Lux files during compilation.
 ```
 (type: Cursor
-  {#module Text
-   #line Int
-   #column Int})
+  {# module Text
+   # line Int
+   # column Int})
 ```
 
 ##### Def
@@ -143,8 +143,8 @@ Represents all the data associated with a definition: its type, its annotations,
 A choice between two values of different types.
 ```
 (type: (Either l r)
-  (#Left l)
-  (#Right r))
+  (# Left l)
+  (# Right r))
 ```
 
 ##### Frac
@@ -176,8 +176,8 @@ Your standard, run-of-the-mill integer numbers.
 A potentially empty list of values.
 ```
 (type: (List a)
-  #Nil
-  (#Cons a (List a)))
+  # Nil
+  (# Cons a (List a)))
 ```
 
 ##### Lux
@@ -200,29 +200,29 @@ Functions that run at compile-time and allow you to transform and extend the lan
 A potentially missing value.
 ```
 (type: (Maybe a)
-  #None
-  (#Some a))
+  # None
+  (# Some a))
 ```
 
 ##### Meta
 The type of things that can have meta-data of arbitrary types.
 ```
 (type: (Meta m v)
-  {#meta m
-   #datum v})
+  {# meta m
+   # datum v})
 ```
 
 ##### Module
 All the information contained within a Lux module.
 ```
 (type: Module
-  {#module-hash Int
-   #module-aliases (List [Text Text])
-   #defs (List [Text Def])
-   #imports (List Text)
-   #tags (List [Text Nat (List Ident) Bool Type])
-   #types (List [Text (List Ident) Bool Type])
-   #module-anns Anns})
+  {# module-hash Int
+   # module-aliases (List [Text Text])
+   # defs (List [Text Def])
+   # imports (List Text)
+   # tags (List [Text Nat (List Ident) Bool Type])
+   # types (List [Text (List Ident) Bool Type])
+   # module-anns Anns})
 ```
 
 ##### Nat
@@ -244,10 +244,10 @@ Your standard, run-of-the-mill floating-point numbers.
 ##### Scope
 ```
 (type: Scope
-  {#name (List Text)
-   #inner-closures Int
-   #locals (Bindings Text Analysis)
-   #closure (Bindings Text Analysis)})
+  {# name (List Text)
+   # inner-closures Int
+   # locals (Bindings Text Analysis)
+   # closure (Bindings Text Analysis)})
 ```
 
 ##### Source
@@ -276,19 +276,19 @@ It can be used to write functions or data-structures that can take, or return, a
 This type represents the data-structures that are used to specify types themselves.
 ```
 (type: #rec Type
-  (#HostT Text (List Type))
-  #VoidT
-  #UnitT
-  (#SumT Type Type)
-  (#ProdT Type Type)
-  (#LambdaT Type Type)
-  (#BoundT Nat)
-  (#VarT Nat)
-  (#ExT Nat)
-  (#UnivQ (List Type) Type)
-  (#ExQ (List Type) Type)
-  (#AppT Type Type)
-  (#NamedT Ident Type))
+  (# HostT Text (List Type))
+  # VoidT
+  # UnitT
+  (# SumT Type Type)
+  (# ProdT Type Type)
+  (# LambdaT Type Type)
+  (# BoundT Nat)
+  (# VarT Nat)
+  (# ExT Nat)
+  (# UnivQ (List Type) Type)
+  (# ExQ (List Type) Type)
+  (# AppT Type Type)
+  (# NamedT Ident Type))
 ```
 
 ##### Unit
@@ -1432,7 +1432,7 @@ Real minimum.
 ##### (real-to-int n)
 `(-> Real Int)`
 
-#lux/cli
+# lux/cli
 
 ### Types
 ##### CLI
@@ -1554,7 +1554,7 @@ Sequencing combinator.
 ```
 `(All [a] (-> (CLI a) (CLI (lux;List a))))`
 
-#lux/codata/cont
+# lux/codata/cont
 
 ### Types
 ##### Cont
@@ -1594,7 +1594,7 @@ Forces a continuation thunk to be evaluated.
 ```
 `(All [a] (-> (Cont a) a))`
 
-#lux/codata/env
+# lux/codata/env
 
 ### Types
 ##### Env
@@ -1644,7 +1644,7 @@ Run computation with a locally-modified environment.
 ##### (run env env-proc)
 `(All [a b] (-> a (Env a b) b))`
 
-#lux/codata/function
+# lux/codata/function
 
 
 
@@ -1667,7 +1667,7 @@ Flips the order of the arguments of a function.
 ```
 `(All [a b c] (-> (-> a b c) b a c))`
 
-#lux/codata/io
+# lux/codata/io
 
 > A method for abstracting I/O and effectful computations to make it safe while writing pure functional code.
 
@@ -1706,7 +1706,7 @@ A way to execute IO computations and perform their side-effects.
 ```
 `(All [a] (-> (IO a) a))`
 
-#lux/codata/state
+# lux/codata/state
 
 ### Types
 ##### State
@@ -1790,7 +1790,7 @@ Run function on current state.
 ```
 `(All [a b] (-> (-> a b) (State a b)))`
 
-#lux/codata/struct/stream
+# lux/codata/struct/stream
 
 ### Types
 ##### Stream
@@ -1883,7 +1883,7 @@ A stateful way of infinitely calculating the values of a stream.
 ```
 `(All [a b] (-> (-> a [a b]) a (Stream b)))`
 
-#lux/compiler
+# lux/compiler
 
 > Functions for extracting information from the state of the compiler.
 
@@ -2194,7 +2194,7 @@ Given an aliased definition's name, returns the original definition being refere
 ```
 `(-> lux;Ident (lux;Lux lux;Ident))`
 
-#lux/concurrency/actor
+# lux/concurrency/actor
 
 > The actor model of concurrency.
 
@@ -2203,17 +2203,17 @@ Given an aliased definition's name, returns the original definition being refere
 An actor, defined as all the necessities it requires.
 ```
 (type: (Actor s m)
-  {#mailbox (lux/concurrency/stm;Var m)
-   #kill-signal (lux/concurrency/promise;Promise lux;Unit)
-   #obituary (lux/concurrency/promise;Promise [(lux;Maybe lux;Text) s (lux;List m)])})
+  {# mailbox (lux/concurrency/stm;Var m)
+   # kill-signal (lux/concurrency/promise;Promise lux;Unit)
+   # obituary (lux/concurrency/promise;Promise [(lux;Maybe lux;Text) s (lux;List m)])})
 ```
 
 ##### Behavior
 An actor's behavior when messages are received.
 ```
 (type: (Behavior s m)
-  {#step (-> (Actor s m) m s (lux/concurrency/promise;Promise (lux/data/error;Error s)))
-   #end (-> (lux;Maybe lux;Text) s (lux/concurrency/promise;Promise lux;Unit))})
+  {# step (-> (Actor s m) m s (lux/concurrency/promise;Promise (lux/data/error;Error s)))
+   # end (-> (lux;Maybe lux;Text) s (lux/concurrency/promise;Promise lux;Unit))})
 ```
 
 ### Macros
@@ -2268,7 +2268,7 @@ Given a behavior and initial state, spawns an actor and returns it.
 ```
 `(All [a b] (-> a (Behavior a b) (lux/codata/io;IO (Actor a b))))`
 
-#lux/concurrency/atom
+# lux/concurrency/atom
 
 ### Types
 ##### Atom
@@ -2310,7 +2310,7 @@ The retries will be done with the new values of the atom, as they show up.
 ```
 `(All [a] (-> (-> a a) (Atom a) (lux/codata/io;IO lux;Unit)))`
 
-#lux/concurrency/frp
+# lux/concurrency/frp
 
 ### Types
 ##### Chan
@@ -2388,7 +2388,7 @@ Write to a channel, so long as it's still open.
 ```
 `(All [a] (-> a (Chan a) (lux/codata/io;IO (lux;Maybe (Chan a)))))`
 
-#lux/concurrency/promise
+# lux/concurrency/promise
 
 ### Types
 ##### Promise
@@ -2476,7 +2476,7 @@ Returns a Promise that will be resolved after the specified amount of millisecon
 ```
 `(-> lux;Nat (Promise lux;Unit))`
 
-#lux/concurrency/stm
+# lux/concurrency/stm
 
 ### Types
 ##### STM
@@ -2566,7 +2566,7 @@ Writes value to var immediately, without going through a transaction.
 ```
 `(All [a] (-> a (Var a) (lux/codata/io;IO lux;Unit)))`
 
-#lux/control/applicative
+# lux/control/applicative
 
 ### Types
 ##### Applicative
@@ -2592,7 +2592,7 @@ Applicative functor composition.
 
 
 
-#lux/control/bounded
+# lux/control/bounded
 
 ### Types
 ##### Bounded
@@ -2611,7 +2611,7 @@ A representation of top and bottom boundaries for an ordered type.
 
 
 
-#lux/control/codec
+# lux/control/codec
 
 ### Types
 ##### Codec
@@ -2635,7 +2635,7 @@ Codec composition.
 
 
 
-#lux/control/comonad
+# lux/control/comonad
 
 ### Types
 ##### CoMonad
@@ -2666,7 +2666,7 @@ CoMonadic structures are often infinite in size and built upon lazily-evaluated 
 
 
 
-#lux/control/effect
+# lux/control/effect
 
 > Algebraic effects.
 
@@ -2675,8 +2675,8 @@ CoMonadic structures are often infinite in size and built upon lazily-evaluated 
 A Free Monad implementation for algebraic effects.
 ```
 (type: (Eff F a)
-  (#Pure a)
-  (#Effect (F (Eff F a))))
+  (# Pure a)
+  (# Effect (F (Eff F a))))
 ```
 
 ##### Handler
@@ -2777,7 +2777,7 @@ Handles an effectful computation with the given handler to produce a monadic val
 ```
 `(All [a b c] (-> (Handler a b) (Eff a c) (b c)))`
 
-#lux/control/enum
+# lux/control/enum
 
 ### Types
 ##### Enum
@@ -2803,7 +2803,7 @@ An inclusive [from, to] range of values.
 ```
 `(All [a] (-> (Enum a) a a (lux;List a)))`
 
-#lux/control/eq
+# lux/control/eq
 
 ### Types
 ##### Eq
@@ -2825,7 +2825,7 @@ Equality for a type's instances.
 ##### (disj left right)
 `(All [a b] (-> (Eq a) (Eq b) (Eq (| a b))))`
 
-#lux/control/fold
+# lux/control/fold
 
 ### Types
 ##### Fold
@@ -2842,7 +2842,7 @@ Iterate over a structure's values to build a summary value.
 
 
 
-#lux/control/functor
+# lux/control/functor
 
 ### Types
 ##### Functor
@@ -2863,7 +2863,7 @@ Functor composition.
 
 
 
-#lux/control/hash
+# lux/control/hash
 
 ### Types
 ##### Hash
@@ -2884,7 +2884,7 @@ A necessity when working with some data-structures, such as dictionaries or sets
 
 
 
-#lux/control/monad
+# lux/control/monad
 
 ### Types
 ##### Monad
@@ -2933,7 +2933,7 @@ Run all the monadic values in the list and produce a list of the base values.
 ```
 `(All [a b] (-> (Monad a) (lux;List (a b)) (a (lux;List b))))`
 
-#lux/control/monoid
+# lux/control/monoid
 
 ### Types
 ##### Monoid
@@ -2954,7 +2954,7 @@ Includes an identity (unit) value which doesn't alter any other value when combi
 
 
 
-#lux/control/number
+# lux/control/number
 
 ### Types
 ##### Number
@@ -2987,7 +2987,7 @@ Everything that should be expected of a number type.
 
 
 
-#lux/control/ord
+# lux/control/ord
 
 ### Types
 ##### Ord
@@ -3020,7 +3020,7 @@ A signature for types that possess some sense of ordering among their elements.
 ##### (ord eq &lt;)
 `(All [a] (-> (lux/control/eq;Eq a) (-> a a lux;Bool) (Ord a)))`
 
-#lux/data/bit
+# lux/data/bit
 
 
 
@@ -3104,7 +3104,7 @@ Bitwise negation.
 ```
 `(-> lux;Nat lux;Nat)`
 
-#lux/data/bool
+# lux/data/bool
 
 
 
@@ -3131,7 +3131,7 @@ That is a predicate that returns the oposite of the original predicate.
 ```
 `(All [a] (-> (-> a lux;Bool) a lux;Bool))`
 
-#lux/data/char
+# lux/data/char
 
 
 
@@ -3166,14 +3166,14 @@ Checks whether the character is white-space.
 ```
 `(-> lux;Char lux;Bool)`
 
-#lux/data/error
+# lux/data/error
 
 ### Types
 ##### Error
 ```
 (type: (Error a)
-  (#Error lux;Text)
-  (#Success a))
+  (# Error lux;Text)
+  (# Success a))
 ```
 
 
@@ -3198,7 +3198,7 @@ Checks whether the character is white-space.
 ##### (lift-error Monad&lt;M&gt;)
 `(All [a b] (-> (lux/control/monad;Monad a) (a b) (a (Error b))))`
 
-#lux/data/error/exception
+# lux/data/error/exception
 
 > Exception-handling functionality built on top of the Error type.
 
@@ -3247,10 +3247,10 @@ Decorate an error message with an Exception and lift it into the error-handling 
 ```
 `(All [a] (-> Exception lux;Text (lux/data/error;Error a)))`
 
-#lux/data/format/json
+# lux/data/format/json
 
 > Functionality for reading, generating and processing values in the JSON format.
->
+> 
 > For more information, please see: http://www.json.org/
 
 ### Types
@@ -3276,12 +3276,12 @@ JSON generators.
 ##### JSON
 ```
 (type: #rec JSON
-  (#Null Null)
-  (#Boolean Boolean)
-  (#Number Number)
-  (#String String)
-  (#Array (lux/data/struct/vector;Vector JSON))
-  (#Object (lux/data/struct/dict;Dict String JSON)))
+  (# Null Null)
+  (# Boolean Boolean)
+  (# Number Number)
+  (# String String)
+  (# Array (lux/data/struct/vector;Vector JSON))
+  (# Object (lux/data/struct/dict;Dict String JSON)))
 ```
 
 ##### Null
@@ -3662,7 +3662,7 @@ Reads a JSON value as unit.
 ```
 `(Parser lux;Unit)`
 
-#lux/data/ident
+# lux/data/ident
 
 
 
@@ -3685,7 +3685,7 @@ Reads a JSON value as unit.
 ##### (name [module name])
 `(-> lux;Ident lux;Text)`
 
-#lux/data/identity
+# lux/data/identity
 
 ### Types
 ##### Identity
@@ -3711,15 +3711,15 @@ Reads a JSON value as unit.
 
 
 
-#lux/data/log
+# lux/data/log
 
 ### Types
 ##### Log
 Represents a value with an associated 'log' value to record arbitrary information.
 ```
 (type: (Log l a)
-  {#log l
-   #value a})
+  {# log l
+   # value a})
 ```
 
 
@@ -3747,7 +3747,7 @@ Set the log to a particular value.
 ```
 `(All [a] (-> a (Log a lux;Unit)))`
 
-#lux/data/maybe
+# lux/data/maybe
 
 
 
@@ -3776,7 +3776,7 @@ Set the log to a particular value.
 ##### (lift-maybe Monad&lt;M&gt;)
 `(All [a b] (-> (lux/control/monad;Monad a) (a b) (a (lux;Maybe b))))`
 
-#lux/data/number
+# lux/data/number
 
 > Implementations of common structures for Lux's primitive number types.
 
@@ -3959,7 +3959,7 @@ Tests whether a real is actually not-a-number.
 ```
 `(-> lux;Real lux;Bool)`
 
-#lux/data/product
+# lux/data/product
 
 > Functionality for working with tuples (particularly 2-tuples).
 
@@ -3985,7 +3985,7 @@ Tests whether a real is actually not-a-number.
 ##### (uncurry f)
 `(All [a b c] (-> (-> a b c) [a b] c))`
 
-#lux/data/struct/array
+# lux/data/struct/array
 
 ### Types
 ##### Array
@@ -4062,15 +4062,15 @@ Finds out how many cells in an array are vacant.
 ```
 `(All [a] (-> (Array a) lux;Nat))`
 
-#lux/data/struct/dict
+# lux/data/struct/dict
 
 ### Types
 ##### Dict
 A dictionary implemented as a Hash-Array Mapped Trie (HAMT).
 ```
 (type: (Dict k v)
-  {#hash (lux/control/hash;Hash k)
-   #root (Node k v)})
+  {# hash (lux/control/hash;Hash k)
+   # root (Node k v)})
 ```
 
 
@@ -4150,7 +4150,7 @@ Transforms the value located at key (if available), using the given function.
 ##### (values dict)
 `(All [a b] (-> (Dict a b) (lux;List b)))`
 
-#lux/data/struct/list
+# lux/data/struct/list
 
 
 
@@ -4358,14 +4358,14 @@ For a list of size N, returns the N-1 elements after the first one.
 ##### zip3-with
 `(All [a b c d] (-> (-> a b c d) (lux;List a) (lux;List b) (lux;List c) (lux;List d)))`
 
-#lux/data/struct/queue
+# lux/data/struct/queue
 
 ### Types
 ##### Queue
 ```
 (type: (Queue a)
-  {#front (lux;List a)
-   #rear (lux;List a)})
+  {# front (lux;List a)
+   # rear (lux;List a)})
 ```
 
 
@@ -4402,7 +4402,7 @@ For a list of size N, returns the N-1 elements after the first one.
 ##### (to-list queue)
 `(All [a] (-> (Queue a) (lux;List a)))`
 
-#lux/data/struct/set
+# lux/data/struct/set
 
 ### Types
 ##### Set
@@ -4460,7 +4460,7 @@ For a list of size N, returns the N-1 elements after the first one.
 ##### (union xs yx)
 `(All [a] (-> (Set a) (Set a) (Set a)))`
 
-#lux/data/struct/stack
+# lux/data/struct/stack
 
 ### Types
 ##### Stack
@@ -4492,14 +4492,14 @@ For a list of size N, returns the N-1 elements after the first one.
 ##### (size stack)
 `(All [a] (-> (Stack a) lux;Nat))`
 
-#lux/data/struct/tree
+# lux/data/struct/tree
 
 ### Types
 ##### Tree
 ```
 (type: (Tree a)
-  {#value a
-   #children (lux;List (Tree a))})
+  {# value a
+   # children (lux;List (Tree a))})
 ```
 
 ### Macros
@@ -4527,16 +4527,16 @@ For a list of size N, returns the N-1 elements after the first one.
 ##### (leaf value)
 `(All [a] (-> a (Tree a)))`
 
-#lux/data/struct/vector
+# lux/data/struct/vector
 
 ### Types
 ##### Vector
 ```
 (type: (Vector a)
-  {#level Level
-   #size lux;Nat
-   #root (Hierarchy a)
-   #tail (Base a)})
+  {# level Level
+   # size lux;Nat
+   # root (Hierarchy a)
+   # tail (Base a)})
 ```
 
 ### Macros
@@ -4602,17 +4602,17 @@ For a list of size N, returns the N-1 elements after the first one.
 ##### (update idx f vec)
 `(All [a] (-> lux;Nat (-> a a) (Vector a) (Vector a)))`
 
-#lux/data/struct/zipper
+# lux/data/struct/zipper
 
 ### Types
 ##### Zipper
 Tree zippers, for easy navigation and editing over trees.
 ```
 (type: (Zipper a)
-  {#parent (lux;Maybe (Zipper a))
-   #lefts (lux/data/struct/stack;Stack (lux/data/struct/tree;Tree a))
-   #rights (lux/data/struct/stack;Stack (lux/data/struct/tree;Tree a))
-   #node (lux/data/struct/tree;Tree a)})
+  {# parent (lux;Maybe (Zipper a))
+   # lefts (lux/data/struct/stack;Stack (lux/data/struct/tree;Tree a))
+   # rights (lux/data/struct/stack;Stack (lux/data/struct/tree;Tree a))
+   # node (lux/data/struct/tree;Tree a)})
 ```
 
 
@@ -4695,7 +4695,7 @@ Tree zippers, for easy navigation and editing over trees.
 ##### (value zipper)
 `(All [a] (-> (Zipper a) a))`
 
-#lux/data/sum
+# lux/data/sum
 
 > Functionality for working with variants (particularly 2-variants).
 
@@ -4724,7 +4724,7 @@ Tree zippers, for easy navigation and editing over trees.
 ##### (rights es)
 `(All [a b] (-> (lux;List (| a b)) (lux;List b)))`
 
-#lux/data/text
+# lux/data/text
 
 
 
@@ -4828,7 +4828,7 @@ Surrounds the given content text with the same boundary text.
 ##### (upper-case x)
 `(-> lux;Text lux;Text)`
 
-#lux/data/text/format
+# lux/data/text/format
 
 ### Types
 ##### Formatter
@@ -4890,7 +4890,7 @@ A way to produce readable text from values.
 ##### %type
 `(Formatter lux;Type)`
 
-#lux/host
+# lux/host
 
 ### Types
 ##### Boolean-Array
@@ -5477,7 +5477,7 @@ java.lang.Long
 ```
 `(-> (host java.lang.Short) (host java.lang.Long))`
 
-#lux/lexer
+# lux/lexer
 
 ### Types
 ##### Lexer
@@ -5739,7 +5739,7 @@ Only lex uppercase characters.
 ```
 `(Lexer lux;Char)`
 
-#lux/macro
+# lux/macro
 
 
 
@@ -5814,7 +5814,7 @@ expand-once                       (def: (foo bar baz)
 
 
 
-#lux/macro/ast
+# lux/macro/ast
 
 
 
@@ -5882,7 +5882,7 @@ Replaces all ASTs that look like 'original' with the 'substitute' in the given A
 ##### (tuple x)
 `(-> (lux;List lux;AST) lux;AST)`
 
-#lux/macro/poly
+# lux/macro/poly
 
 ### Types
 ##### Env
@@ -6000,7 +6000,7 @@ Replaces all ASTs that look like 'original' with the 'substitute' in the given A
 ##### void
 `(Matcher lux;Unit)`
 
-#lux/macro/poly/eq
+# lux/macro/poly/eq
 
 
 
@@ -6012,7 +6012,7 @@ Replaces all ASTs that look like 'original' with the 'substitute' in the given A
 
 
 
-#lux/macro/poly/functor
+# lux/macro/poly/functor
 
 
 
@@ -6024,7 +6024,7 @@ Replaces all ASTs that look like 'original' with the 'substitute' in the given A
 
 
 
-#lux/macro/poly/text-encoder
+# lux/macro/poly/text-encoder
 
 
 
@@ -6036,7 +6036,7 @@ Replaces all ASTs that look like 'original' with the 'substitute' in the given A
 
 
 
-#lux/macro/syntax
+# lux/macro/syntax
 
 ### Types
 ##### Syntax
@@ -6393,35 +6393,35 @@ Parse inside the contents of a tuple as if they were the input ASTs.
 ```
 `(All [a] (-> (Syntax a) (Syntax a)))`
 
-#lux/macro/syntax/common
+# lux/macro/syntax/common
 
 > Commons syntax parsers and generators.
->
+> 
 > The goal is to be able to reuse common syntax in macro definitions across libraries.
 
 ### Types
 ##### Decl
 ```
 (type: Decl
-  {#decl-name lux;Text
-   #decl-args (lux;List lux;Text)})
+  {# decl-name lux;Text
+   # decl-args (lux;List lux;Text)})
 ```
 
 ##### Def-Syntax
 ```
 (type: Def-Syntax
-  {#def-name lux;Text
-   #def-type (lux;Maybe lux;AST)
-   #def-value lux;AST
-   #def-anns (lux;List [lux;Ident lux;AST])
-   #def-args (lux;List lux;Text)})
+  {# def-name lux;Text
+   # def-type (lux;Maybe lux;AST)
+   # def-value lux;AST
+   # def-anns (lux;List [lux;Ident lux;AST])
+   # def-args (lux;List lux;Text)})
 ```
 
 ##### Export-Level
 ```
 (type: Export-Level
-  (#Exported lux;Unit)
-  (#Hidden lux;Unit))
+  (# Exported lux;Unit)
+  (# Hidden lux;Unit))
 ```
 
 
@@ -6482,7 +6482,7 @@ A parser for definitions that ensures the input syntax is typed.
 ```
 `(-> lux;Compiler (lux/macro/syntax;Syntax Def-Syntax))`
 
-#lux/math
+# lux/math
 
 > Common mathematical constants and functions.
 
@@ -6595,7 +6595,7 @@ The same as 2*PI.
 ```
 `lux;Real`
 
-#lux/math/complex
+# lux/math/complex
 
 > Complex arithmetic.
 
@@ -6603,8 +6603,8 @@ The same as 2*PI.
 ##### Complex
 ```
 (type: Complex
-  {#real lux;Real
-   #imaginary lux;Real})
+  {# real lux;Real
+   # imaginary lux;Real})
 ```
 
 ### Macros
@@ -6724,7 +6724,7 @@ The same as 2*PI.
 ##### zero
 `Complex`
 
-#lux/math/ratio
+# lux/math/ratio
 
 > Rational arithmetic.
 
@@ -6732,8 +6732,8 @@ The same as 2*PI.
 ##### Ratio
 ```
 (type: Ratio
-  {#numerator lux;Nat
-   #denominator lux;Nat})
+  {# numerator lux;Nat
+   # denominator lux;Nat})
 ```
 
 ### Macros
@@ -6796,7 +6796,7 @@ The same as 2*PI.
 ##### (q.min left right)
 `(-> Ratio Ratio Ratio)`
 
-#lux/math/simple
+# lux/math/simple
 
 > Polymorphic arithmetic operators that work with all primitive numeric types, without requiring any prefixes.
 
@@ -6855,7 +6855,7 @@ The same as 2*PI.
 
 
 
-#lux/pipe
+# lux/pipe
 
 > Composable extensions to the piping macro |> that enhance it with various abilities.
 
@@ -6956,7 +6956,7 @@ The same as 2*PI.
 
 
 
-#lux/random
+# lux/random
 
 > Pseudo-random number generation (PRNG) algorithms.
 
@@ -7097,7 +7097,7 @@ For more information, please see: http://xoroshiro.di.unimi.it/
 ```
 `(-> [lux;Nat lux;Nat] PRNG)`
 
-#lux/regex
+# lux/regex
 
 
 
@@ -7185,7 +7185,7 @@ For more information, please see: http://xoroshiro.di.unimi.it/
 
 
 
-#lux/test
+# lux/test
 
 > Tools for unit & property-based/generative testing.
 
@@ -7297,7 +7297,7 @@ Sequencing combinator.
 ```
 `(-> Test Test Test)`
 
-#lux/type
+# lux/type
 
 > Basic functionality for working with types.
 
@@ -7361,7 +7361,7 @@ Sequencing combinator.
 ##### (variant types)
 `(-> (lux;List lux;Type) lux;Type)`
 
-#lux/type/auto
+# lux/type/auto
 
 
 
@@ -7402,10 +7402,10 @@ Sequencing combinator.
 
 
 
-#lux/type/check
+# lux/type/check
 
 > Type-checking functionality.
->
+> 
 > Very useful for writing advanced macros.
 
 ### Types
@@ -7418,10 +7418,10 @@ Sequencing combinator.
 ##### Context
 ```
 (type: Context
-  {#var-counter Id
-   #ex-counter Id
-   #bindings (lux/data/struct/dict;Dict Id (lux;Maybe lux;Type))
-   #fixpoints Fixpoints})
+  {# var-counter Id
+   # ex-counter Id
+   # bindings (lux/data/struct/dict;Dict Id (lux;Maybe lux;Type))
+   # fixpoints Fixpoints})
 ```
 
 ##### Fixpoints
